@@ -19,6 +19,9 @@ export const createApp = (): Application => {
     app.use(express.json());
     app.use(express.urlencoded({ extended: true }));
 
+    app.get('/', (_req, res) => {
+        res.send('Bienvenido a mi API');
+    });
     app.use('/api', routes);
 
     app.use(notFoundHandler);
